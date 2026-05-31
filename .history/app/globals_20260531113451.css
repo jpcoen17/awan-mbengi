@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@theme {
+  --color-primary: #241A14;
+  --color-wood: #5B3A29;
+  --color-gold: #C8A46A;
+  --color-cream: #F5E8D3;
+  --color-overlay: #0F0D0C;
+  --color-gold-light: #D4B483;
+  --color-wood-light: #7A5040;
+  --color-cream-dark: #E8D5B5;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', sans-serif;
+
+  --animate-fade-up: fadeUp 0.8s ease forwards;
+  --animate-fade-in: fadeIn 1s ease forwards;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #241A14;
+  color: #F5E8D3;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+/* Font utilities */
+.font-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #241A14; }
+::-webkit-scrollbar-thumb { background: #5B3A29; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #C8A46A; }
+
+/* Gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C8A46A 0%, #F5E8D3 50%, #C8A46A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card warm glow */
+.card-warm-glow {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.card-warm-glow:hover {
+  box-shadow: 0 0 40px rgba(200, 164, 106, 0.12), 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Lenis */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Gallery masonry */
+.masonry-grid {
+  columns: 3;
+  column-gap: 1rem;
+}
+.masonry-grid-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+@media (max-width: 768px) {
+  .masonry-grid { columns: 2; }
+}
+@media (max-width: 480px) {
+  .masonry-grid { columns: 1; }
+}
+
+/* Form inputs */
+.input-warm {
+  background: rgba(91, 58, 41, 0.15);
+  border: 1px solid rgba(200, 164, 106, 0.2);
+  color: #F5E8D3;
+  border-radius: 4px;
+  padding: 12px 16px;
+  width: 100%;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+.input-warm:focus {
+  outline: none;
+  border-color: rgba(200, 164, 106, 0.6);
+  background: rgba(91, 58, 41, 0.25);
+}
+.input-warm::placeholder {
+  color: rgba(245, 232, 211, 0.4);
+}
